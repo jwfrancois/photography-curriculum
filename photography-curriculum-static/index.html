@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photography Curriculum - College-Level Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: { DEFAULT: '#000000', card: '#111111', elevated: '#1A1A1A', border: '#333333' },
+            text: { primary: '#E4E4E7', secondary: '#A1A1AA', muted: '#52525B' },
+            accent: { DEFAULT: '#FF3B30', hover: '#D12E26' },
+          },
+          fontFamily: { sans: ['Inter', 'Helvetica Neue', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #000; color: #E4E4E7; font-family: 'Inter', sans-serif; }
+    .container-swiss { max-width: 1440px; margin: 0 auto; padding: 0 1.5rem; }
+    @media (min-width: 768px) { .container-swiss { padding: 0 3rem; } }
+    .accent-bar { width: 4px; background: #FF3B30; }
+    .card-swiss { background: #111; border: 1px solid #333; padding: 2rem; transition: border-color 0.15s; }
+    .card-swiss:hover { border-color: #FF3B30; }
+    .btn-primary { display: inline-flex; align-items: center; padding: 1rem 2rem; background: #FF3B30; color: white; font-weight: 500; transition: background 0.15s; text-decoration: none; }
+    .btn-primary:hover { background: #D12E26; }
+    .btn-secondary { display: inline-flex; align-items: center; padding: 1rem 2rem; border: 1px solid #333; color: #E4E4E7; font-weight: 500; transition: border-color 0.15s; text-decoration: none; }
+    .btn-secondary:hover { border-color: #E4E4E7; }
+    .nav-link { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #A1A1AA; transition: color 0.15s; text-decoration: none; }
+    .nav-link:hover, .nav-link.active { color: #E4E4E7; }
+    .nav-link.active { border-bottom: 2px solid #FF3B30; padding-bottom: 4px; }
+    .timeline-node { width: 12px; height: 12px; background: #000; border: 2px solid #FF3B30; }
+    html { scroll-behavior: smooth; }
+    ::selection { background: rgba(255, 59, 48, 0.3); }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 h-20 bg-black/90 backdrop-blur-sm border-b border-surface-border" style="border-color: #333;">
+    <div class="container-swiss h-full flex items-center justify-between">
+      <a href="#" class="text-base font-bold tracking-widest text-text-primary uppercase">Photography Curriculum</a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#curriculum" class="nav-link">Curriculum</a>
+        <a href="#history" class="nav-link">History</a>
+        <a href="#resources" class="nav-link">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-screen flex items-center pt-20">
+    <div class="absolute inset-0 bg-gradient-to-br from-surface-elevated to-black opacity-80"></div>
+    <div class="container-swiss relative z-10 py-32">
+      <div class="max-w-4xl">
+        <div class="flex items-start gap-4 mb-8">
+          <div class="accent-bar h-24"></div>
+          <div>
+            <p class="text-accent font-mono text-xs mb-2" style="color: #FF3B30;">COLLEGE-LEVEL PHOTOGRAPHY EDUCATION</p>
+            <h1 class="text-5xl md:text-7xl font-bold leading-tight" style="letter-spacing: -0.02em;">From Novice to Professional</h1>
+          </div>
+        </div>
+        <p class="text-xl text-text-secondary max-w-2xl mb-12 leading-relaxed">
+          A comprehensive, structured approach to photography education that guides learners 
+          from foundational competencies through professional practice. Developed through 
+          analysis of leading university programs including NYU Tisch, Parsons, and RISD.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#curriculum" class="btn-primary">Explore Curriculum <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+          <a href="#history" class="btn-secondary">Photography History</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="py-32 border-t" style="border-color: #333;">
+    <div class="container-swiss">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs mb-2" style="color: #FF3B30;">FOUNDATIONAL PRINCIPLES</p>
+          <h2 class="text-4xl font-bold">Philosophy</h2>
+        </div>
+        <div class="md:col-span-8">
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="card-swiss">
+              <svg class="mb-4 w-8 h-8" style="color: #FF3B30;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+              <h3 class="text-xl font-medium mb-3">Technical Mastery</h3>
+              <p class="text-text-secondary">Command of photographic equipment, processes, and technical execution from exposure fundamentals to advanced lighting scenarios.</p>
+            </div>
+            <div class="card-swiss">
+              <svg class="mb-4 w-8 h-8" style="color: #FF3B30;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+              <h3 class="text-xl font-medium mb-3">Creative Expression</h3>
+              <p class="text-text-secondary">Development of personal artistic voice and ability to tell compelling visual stories through intentional composition and style.</p>
+            </div>
+            <div class="card-swiss">
+              <svg class="mb-4 w-8 h-8" style="color: #FF3B30;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              <h3 class="text-xl font-medium mb-3">Business Acumen</h3>
+              <p class="text-text-secondary">Professional skills including pricing strategies, client management, marketing, and sustainable career development.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industry Stats -->
+  <section class="py-32 border-t border-b" style="background: #111; border-color: #333;">
+    <div class="container-swiss">
+      <div class="text-center mb-16">
+        <p class="font-mono text-xs mb-2" style="color: #FF3B30;">INDUSTRY REALITY</p>
+        <h2 class="text-4xl font-bold">Photography Market Growth</h2>
+      </div>
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <p class="text-5xl md:text-6xl font-bold" style="color: #FF3B30;">$161B</p>
+          <p class="text-text-secondary mt-2">Projected market value by 2030</p>
+        </div>
+        <div class="text-center">
+          <p class="text-5xl md:text-6xl font-bold" style="color: #FF3B30;">83%</p>
+          <p class="text-text-secondary mt-2">Pros using AI-powered tools</p>
+        </div>
+        <div class="text-center">
+          <p class="text-5xl md:text-6xl font-bold" style="color: #FF3B30;">5.3B</p>
+          <p class="text-text-secondary mt-2">Photos taken daily worldwide</p>
+        </div>
+        <div class="text-center">
+          <p class="text-5xl md:text-6xl font-bold" style="color: #FF3B30;">7.87%</p>
+          <p class="text-text-secondary mt-2">Online education CAGR growth</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum Section -->
+  <section id="curriculum" class="py-32 border-b" style="border-color: #333;">
+    <div class="container-swiss">
+      <div class="max-w-3xl mb-16">
+        <p class="font-mono text-xs mb-2" style="color: #FF3B30;">FOUR-LEVEL PROGRESSION</p>
+        <h2 class="text-4xl font-bold mb-6">Photography Curriculum</h2>
+        <p class="text-xl text-text-secondary">A structured framework guiding learners from foundational competencies through professional practice.</p>
+      </div>
+      
+      <!-- Level Cards -->
+      <div class="space-y-6">
+        <!-- Level 1 -->
+        <div class="border hover:border-accent transition-colors" style="border-color: #333;">
+          <div class="p-8">
+            <div class="flex gap-6">
+              <span class="font-mono text-3xl" style="color: #FF3B30;">01</span>
+              <div class="flex-1">
+                <h3 class="text-2xl font-medium mb-1">Beginner Foundation</h3>
+                <p class="text-text-secondary mb-4">Essential Technical Competencies</p>
+                <div class="flex flex-wrap gap-4 text-xs text-text-muted">
+                  <span>3-4 months</span>
+                  <span>Entry Level</span>
+                  <span>4 Modules</span>
+                </div>
+                <div class="mt-6 grid md:grid-cols-2 gap-4">
+                  <div class="p-4" style="background: #111;">
+                    <h4 class="font-medium mb-2">Camera Operation & Exposure</h4>
+                    <p class="text-sm text-text-secondary">The Exposure Triangle, light metering, shooting modes progression</p>
+                  </div>
+                  <div class="p-4" style="background: #111;">
+                    <h4 class="font-medium mb-2">Visual Composition & Design</h4>
+                    <p class="text-sm text-text-secondary">Elements of design, rule of thirds, vantage point exploration</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="border hover:border-accent transition-colors" style="border-color: #333;">
+          <div class="p-8">
+            <div class="flex gap-6">
+              <span class="font-mono text-3xl" style="color: #FF3B30;">02</span>
+              <div class="flex-1">
+                <h3 class="text-2xl font-medium mb-1">Intermediate Development</h3>
+                <p class="text-text-secondary mb-4">Expanded Technical & Creative Skills</p>
+                <div class="flex flex-wrap gap-4 text-xs text-text-muted">
+                  <span>4-5 months</span>
+                  <span>Intermediate</span>
+                  <span>5 Modules</span>
+                </div>
+                <div class="mt-6 grid md:grid-cols-2 gap-4">
+                  <div class="p-4" style="background: #111;">
+                    <h4 class="font-medium mb-2">Lighting & Control</h4>
+                    <p class="text-sm text-text-secondary">On/off-camera flash, studio strobe, light modification</p>
+                  </div>
+                  <div class="p-4" style="background: #111;">
+                    <h4 class="font-medium mb-2">Genre Exploration</h4>
+                    <p class="text-sm text-text-secondary">Portrait, landscape, street, documentary photography</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="border hover:border-accent transition-colors" style="border-color: #333;">
+          <div class="p-8">
+            <div class="flex gap-6">
+              <span class="font-mono text-3xl" style="color: #FF3B30;">03</span>
+              <div class="flex-1">
+                <h3 class="text-2xl font-medium mb-1">Advanced Practice</h3>
+                <p class="text-text-secondary mb-4">Self-Directed Creative Development</p>
+                <div class="flex flex-wrap gap-4 text-xs text-text-muted">
+                  <span>5-6 months</span>
+                  <span>Advanced</span>
+                  <span>5 Modules</span>
+                </div>
+                <div class="mt-6 grid md:grid-cols-2 gap-4">
+                  <div class="p-4" style="background: #111;">
+                    <h4 class="font-medium mb-2">Professional Business Practice</h4>
+                    <p class="text-sm text-text-secondary">Contracts, pricing, copyright, marketing</p>
+                  </div>
+                  <div class="p-4" style="background: #111;">
+                    <h4 class="font-medium mb-2">Portfolio Development</h4>
+                    <p class="text-sm text-text-secondary">Professional portfolio creation and presentation</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 4 -->
+        <div class="border hover:border-accent transition-colors" style="border-color: #333;">
+          <div class="p-8">
+            <div class="flex gap-6">
+              <span class="font-mono text-3xl" style="color: #FF3B30;">04</span>
+              <div class="flex-1">
+                <h3 class="text-2xl font-medium mb-1">Professional Development</h3>
+                <p class="text-text-secondary mb-4">Career Advancement & Specialization</p>
+                <div class="flex flex-wrap gap-4 text-xs text-text-muted">
+                  <span>Ongoing</span>
+                  <span>Professional</span>
+                  <span>3 Modules</span>
+                </div>
+                <div class="mt-6 grid md:grid-cols-2 gap-4">
+                  <div class="p-4" style="background: #111;">
+                    <h4 class="font-medium mb-2">Emerging Technology</h4>
+                    <p class="text-sm text-text-secondary">AI tools, computational photography, drone techniques</p>
+                  </div>
+                  <div class="p-4" style="background: #111;">
+                    <h4 class="font-medium mb-2">Thought Leadership</h4>
+                    <p class="text-sm text-text-secondary">Teaching, publishing, community contribution</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History Timeline Section -->
+  <section id="history" class="py-32 border-b" style="border-color: #333;">
+    <div class="container-swiss">
+      <div class="max-w-3xl mb-16">
+        <p class="font-mono text-xs mb-2" style="color: #FF3B30;">FROM 1826 TO TODAY</p>
+        <h2 class="text-4xl font-bold mb-6">History of Photography</h2>
+        <p class="text-xl text-text-secondary">From the earliest experiments with light-sensitive chemicals to sophisticated digital imaging systems.</p>
+      </div>
+
+      <!-- Timeline Legend -->
+      <div class="flex gap-4 mb-8 flex-wrap text-xs text-text-muted">
+        <span class="flex items-center gap-2"><span class="w-3 h-3" style="background: #FF3B30;"></span> Invention</span>
+        <span class="flex items-center gap-2"><span class="w-3 h-3" style="background: #3B82F6;"></span> Movement</span>
+        <span class="flex items-center gap-2"><span class="w-3 h-3" style="background: #22C55E;"></span> Technology</span>
+        <span class="flex items-center gap-2"><span class="w-3 h-3" style="background: #A855F7;"></span> Key Figure</span>
+      </div>
+
+      <!-- Timeline -->
+      <div class="relative">
+        <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px" style="background: #333; transform: translateX(-50%);"></div>
+        
+        <div class="space-y-12">
+          <!-- Timeline Items -->
+          <div class="relative grid md:grid-cols-2 gap-8">
+            <div class="absolute left-0 md:left-1/2 top-0 timeline-node" style="transform: translateX(-50%);"></div>
+            <div class="md:text-right md:pr-12 pl-8 md:pl-0">
+              <span class="font-mono text-2xl" style="color: #FF3B30;">1826-27</span>
+            </div>
+            <div class="md:pl-12 pl-8">
+              <div class="w-1 h-6 mb-2" style="background: #FF3B30;"></div>
+              <h3 class="text-xl font-medium mb-2">First Permanent Photograph</h3>
+              <p class="text-text-secondary">Nicephore Niepce creates "View from the Window at Le Gras," the earliest surviving photograph from nature.</p>
+            </div>
+          </div>
+
+          <div class="relative grid md:grid-cols-2 gap-8">
+            <div class="absolute left-0 md:left-1/2 top-0 timeline-node" style="transform: translateX(-50%);"></div>
+            <div class="md:text-right md:pr-12 pl-8 md:pl-0 md:order-2">
+              <span class="font-mono text-2xl text-text-muted">1839</span>
+            </div>
+            <div class="md:pr-12 md:text-right pl-8 md:pl-0 md:order-1">
+              <div class="w-1 h-6 mb-2 md:ml-auto" style="background: #FF3B30;"></div>
+              <h3 class="text-xl font-medium mb-2">The Daguerreotype</h3>
+              <p class="text-text-secondary">Louis Daguerre publicly introduces the daguerreotype process, making photography practical.</p>
+            </div>
+          </div>
+
+          <div class="relative grid md:grid-cols-2 gap-8">
+            <div class="absolute left-0 md:left-1/2 top-0 timeline-node" style="transform: translateX(-50%);"></div>
+            <div class="md:text-right md:pr-12 pl-8 md:pl-0">
+              <span class="font-mono text-2xl text-text-muted">1888</span>
+            </div>
+            <div class="md:pl-12 pl-8">
+              <div class="w-1 h-6 mb-2" style="background: #22C55E;"></div>
+              <h3 class="text-xl font-medium mb-2">Kodak Revolution</h3>
+              <p class="text-text-secondary">George Eastman introduces the Kodak camera: "You press the button, we do the rest."</p>
+            </div>
+          </div>
+
+          <div class="relative grid md:grid-cols-2 gap-8">
+            <div class="absolute left-0 md:left-1/2 top-0 timeline-node" style="transform: translateX(-50%);"></div>
+            <div class="md:text-right md:pr-12 pl-8 md:pl-0 md:order-2">
+              <span class="font-mono text-2xl text-text-muted">1932</span>
+            </div>
+            <div class="md:pr-12 md:text-right pl-8 md:pl-0 md:order-1">
+              <div class="w-1 h-6 mb-2 md:ml-auto" style="background: #3B82F6;"></div>
+              <h3 class="text-xl font-medium mb-2">Group f/64 Founded</h3>
+              <p class="text-text-secondary">Ansel Adams, Edward Weston advocate "straight photography" with maximum sharpness.</p>
+            </div>
+          </div>
+
+          <div class="relative grid md:grid-cols-2 gap-8">
+            <div class="absolute left-0 md:left-1/2 top-0 timeline-node" style="transform: translateX(-50%);"></div>
+            <div class="md:text-right md:pr-12 pl-8 md:pl-0">
+              <span class="font-mono text-2xl text-text-muted">1975</span>
+            </div>
+            <div class="md:pl-12 pl-8">
+              <div class="w-1 h-6 mb-2" style="background: #22C55E;"></div>
+              <h3 class="text-xl font-medium mb-2">First Digital Camera</h3>
+              <p class="text-text-secondary">Steven Sasson at Kodak invents the first digital camera prototype.</p>
+            </div>
+          </div>
+
+          <div class="relative grid md:grid-cols-2 gap-8">
+            <div class="absolute left-0 md:left-1/2 top-0 timeline-node" style="transform: translateX(-50%);"></div>
+            <div class="md:text-right md:pr-12 pl-8 md:pl-0 md:order-2">
+              <span class="font-mono text-2xl" style="color: #FF3B30;">2024-25</span>
+            </div>
+            <div class="md:pr-12 md:text-right pl-8 md:pl-0 md:order-1">
+              <div class="w-1 h-6 mb-2 md:ml-auto" style="background: #22C55E;"></div>
+              <h3 class="text-xl font-medium mb-2">AI Integration Era</h3>
+              <p class="text-text-secondary">AI-powered tools reshape professional workflows: automated culling, smart editing, computational photography.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Figures -->
+      <div class="mt-24">
+        <h3 class="text-2xl font-bold mb-8">Key Figures Who Shaped the Medium</h3>
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="p-6 border hover:border-accent transition-colors" style="border-color: #333;">
+            <div class="w-16 h-16 flex items-center justify-center mb-4" style="background: #1A1A1A;">
+              <span class="text-2xl font-mono" style="color: #FF3B30;">A</span>
+            </div>
+            <h4 class="font-medium">Alfred Stieglitz</h4>
+            <p class="text-xs text-text-muted mb-2">1864-1946</p>
+            <p class="text-sm text-text-secondary">Championed photography as art, founded Photo-Secession.</p>
+          </div>
+          <div class="p-6 border hover:border-accent transition-colors" style="border-color: #333;">
+            <div class="w-16 h-16 flex items-center justify-center mb-4" style="background: #1A1A1A;">
+              <span class="text-2xl font-mono" style="color: #FF3B30;">A</span>
+            </div>
+            <h4 class="font-medium">Ansel Adams</h4>
+            <p class="text-xs text-text-muted mb-2">1902-1984</p>
+            <p class="text-sm text-text-secondary">Pioneer of nature photography, developed the Zone System.</p>
+          </div>
+          <div class="p-6 border hover:border-accent transition-colors" style="border-color: #333;">
+            <div class="w-16 h-16 flex items-center justify-center mb-4" style="background: #1A1A1A;">
+              <span class="text-2xl font-mono" style="color: #FF3B30;">H</span>
+            </div>
+            <h4 class="font-medium">Henri Cartier-Bresson</h4>
+            <p class="text-xs text-text-muted mb-2">1908-2004</p>
+            <p class="text-sm text-text-secondary">Defined "the decisive moment," co-founded Magnum Photos.</p>
+          </div>
+          <div class="p-6 border hover:border-accent transition-colors" style="border-color: #333;">
+            <div class="w-16 h-16 flex items-center justify-center mb-4" style="background: #1A1A1A;">
+              <span class="text-2xl font-mono" style="color: #FF3B30;">C</span>
+            </div>
+            <h4 class="font-medium">Cindy Sherman</h4>
+            <p class="text-xs text-text-muted mb-2">1954-</p>
+            <p class="text-sm text-text-secondary">Conceptual photographer exploring identity and representation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Section -->
+  <section id="resources" class="py-32 border-b" style="border-color: #333;">
+    <div class="container-swiss">
+      <div class="max-w-3xl mb-16">
+        <p class="font-mono text-xs mb-2" style="color: #FF3B30;">SUPPORT YOUR LEARNING</p>
+        <h2 class="text-4xl font-bold mb-6">Resources</h2>
+        <p class="text-xl text-text-secondary">Tools, guides, and reference materials to support your photography education.</p>
+      </div>
+
+      <!-- Technical Reference Table -->
+      <div class="mb-16">
+        <h3 class="text-2xl font-bold mb-6">Technical Reference</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[700px]">
+            <thead>
+              <tr class="border-b" style="border-color: #333;">
+                <th class="text-left py-4 text-xs text-text-muted uppercase tracking-wide">Scenario</th>
+                <th class="text-left py-4 text-xs text-text-muted uppercase tracking-wide">Aperture</th>
+                <th class="text-left py-4 text-xs text-text-muted uppercase tracking-wide">Shutter</th>
+                <th class="text-left py-4 text-xs text-text-muted uppercase tracking-wide">ISO</th>
+                <th class="text-left py-4 text-xs text-text-muted uppercase tracking-wide">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b" style="border-color: #333;">
+                <td class="py-4 font-medium">Portrait</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">f/1.4-2.8</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">1/125s+</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">100-400</td>
+                <td class="py-4 text-text-secondary">Wide aperture for background blur</td>
+              </tr>
+              <tr class="border-b" style="border-color: #333;">
+                <td class="py-4 font-medium">Landscape</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">f/8-16</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">Varies</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">100</td>
+                <td class="py-4 text-text-secondary">Use tripod, lowest ISO for quality</td>
+              </tr>
+              <tr class="border-b" style="border-color: #333;">
+                <td class="py-4 font-medium">Action/Sports</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">f/2.8-5.6</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">1/500s+</td>
+                <td class="py-4 font-mono" style="color: #FF3B30;">Auto</td>
+                <td class="py-4 text-text-secondary">Fast shutter to freeze action</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Exposure Triangle -->
+      <div class="mb-16 p-8 border" style="border-color: #333;">
+        <h3 class="text-xl font-bold mb-6 text-center">The Exposure Triangle</h3>
+        <div class="flex justify-center">
+          <svg viewBox="0 0 300 260" class="w-full max-w-md">
+            <polygon points="150,20 280,230 20,230" fill="none" stroke="#333" stroke-width="2"/>
+            <text x="150" y="15" text-anchor="middle" fill="#FF3B30" font-size="14" font-weight="500">ISO</text>
+            <text x="150" y="35" text-anchor="middle" fill="#A1A1AA" font-size="10">Sensitivity</text>
+            <text x="10" y="250" text-anchor="start" fill="#FF3B30" font-size="14" font-weight="500">APERTURE</text>
+            <text x="10" y="265" text-anchor="start" fill="#A1A1AA" font-size="10">Depth of Field</text>
+            <text x="290" y="250" text-anchor="end" fill="#FF3B30" font-size="14" font-weight="500">SHUTTER</text>
+            <text x="290" y="265" text-anchor="end" fill="#A1A1AA" font-size="10">Motion</text>
+            <text x="150" y="150" text-anchor="middle" fill="#E4E4E7" font-size="14">EXPOSURE</text>
+            <line x1="150" y1="40" x2="150" y2="130" stroke="#FF3B30" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="60" y1="210" x2="130" y2="160" stroke="#FF3B30" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="240" y1="210" x2="170" y2="160" stroke="#FF3B30" stroke-width="1" stroke-dasharray="4"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Software Tools -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="flex gap-4 p-6 border hover:border-accent transition-colors" style="border-color: #333;">
+          <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: #1A1A1A;">
+            <svg class="w-5 h-5" style="color: #FF3B30;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <div>
+            <h4 class="font-medium">Adobe Lightroom</h4>
+            <p class="text-xs mb-2" style="color: #FF3B30;">Photo Management & Editing</p>
+            <p class="text-sm text-text-secondary">Industry standard for RAW processing and non-destructive editing.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 p-6 border hover:border-accent transition-colors" style="border-color: #333;">
+          <div class="w-12 h-12 flex items-center justify-center flex-shrink-0" style="background: #1A1A1A;">
+            <svg class="w-5 h-5" style="color: #FF3B30;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <div>
+            <h4 class="font-medium">Adobe Photoshop</h4>
+            <p class="text-xs mb-2" style="color: #FF3B30;">Advanced Editing</p>
+            <p class="text-sm text-text-secondary">Compositing, retouching, and advanced manipulation techniques.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-32" style="background: #111;">
+    <div class="container-swiss text-center">
+      <p class="font-mono text-xs mb-2" style="color: #FF3B30;">START YOUR JOURNEY</p>
+      <h2 class="text-4xl font-bold mb-6">Ready to Master Photography?</h2>
+      <p class="text-xl text-text-secondary max-w-2xl mx-auto mb-8">
+        Join a structured program that balances technical skill development with creative exploration and professional preparation.
+      </p>
+      <a href="#curriculum" class="btn-primary">View Full Curriculum <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 border-t" style="border-color: #333;">
+    <div class="container-swiss">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-text-muted uppercase tracking-wide">Photography Curriculum - College-Level Education</p>
+        <nav class="flex gap-6">
+          <a href="#home" class="text-xs text-text-secondary hover:text-text-primary transition-colors">Home</a>
+          <a href="#curriculum" class="text-xs text-text-secondary hover:text-text-primary transition-colors">Curriculum</a>
+          <a href="#history" class="text-xs text-text-secondary hover:text-text-primary transition-colors">History</a>
+          <a href="#resources" class="text-xs text-text-secondary hover:text-text-primary transition-colors">Resources</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Update active nav link on scroll
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+</body>
+</html>

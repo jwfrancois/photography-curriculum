@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Photography | The Curriculum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine Plugins -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <!-- Alpine Core -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'swiss-black': '#000000',
+                        'swiss-surface': '#111111',
+                        'swiss-elevated': '#1A1A1A',
+                        'swiss-text': '#E4E4E7',
+                        'swiss-accent': '#FF3B30',
+                        'swiss-accent-hover': '#D12E26',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-swiss-black text-swiss-text font-sans antialiased selection:bg-swiss-accent selection:text-white"
+      x-data="app()">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-swiss-black/90 backdrop-blur-sm border-b border-white/10 h-20">
+        <div class="container mx-auto px-6 h-full flex justify-between items-center">
+            <div class="text-xl font-bold tracking-widest uppercase">Photography Curriculum</div>
+            <div class="hidden md:flex space-x-8 text-xs font-medium uppercase tracking-wider">
+                <a href="#home" class="hover:text-swiss-accent transition-colors">Home</a>
+                <a href="#curriculum" class="hover:text-swiss-accent transition-colors">Curriculum</a>
+                <a href="#history" class="hover:text-swiss-accent transition-colors">History</a>
+                <a href="#ai-tools" class="hover:text-swiss-accent transition-colors">AI Tools</a>
+                <a href="#gallery" class="hover:text-swiss-accent transition-colors">Gallery</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" class="md:hidden bg-swiss-surface border-b border-white/10 absolute w-full"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0">
+            <div class="flex flex-col p-6 space-y-4 text-sm uppercase tracking-wider">
+                <a href="#home" @click="mobileMenuOpen = false" class="hover:text-swiss-accent">Home</a>
+                <a href="#curriculum" @click="mobileMenuOpen = false" class="hover:text-swiss-accent">Curriculum</a>
+                <a href="#history" @click="mobileMenuOpen = false" class="hover:text-swiss-accent">History</a>
+                <a href="#ai-tools" @click="mobileMenuOpen = false" class="hover:text-swiss-accent">AI Tools</a>
+                <a href="#gallery" @click="mobileMenuOpen = false" class="hover:text-swiss-accent">Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://cdn.naturettl.com/wp-content/uploads/2020/05/09102835/a-landscape-photographers-guide-to-the-golden-hour-9-1200x1200-cropped.jpg" 
+                 alt="Landscape Photography" 
+                 class="w-full h-full object-cover opacity-60 grayscale filter">
+            <div class="absolute inset-0 bg-gradient-to-t from-swiss-black via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10 grid grid-cols-12 gap-8">
+            <div class="col-span-12 lg:col-span-8">
+                <div class="flex items-start">
+                    <div class="w-1 h-32 md:h-48 bg-swiss-accent mr-6 flex-shrink-0"></div>
+                    <div>
+                        <h1 class="text-6xl md:text-8xl font-bold leading-none tracking-tight mb-6">
+                            Master<br>Photography
+                        </h1>
+                        <p class="text-xl md:text-2xl text-zinc-400 max-w-2xl font-light">
+                            From aperture to artistry. A comprehensive 32-lesson curriculum designed to take you from beginner to professional.
+                        </p>
+                        <div class="mt-12 flex space-x-6">
+                            <a href="#curriculum" class="px-8 py-4 bg-swiss-accent hover:bg-swiss-accent-hover text-white text-sm uppercase tracking-widest font-bold transition-colors">
+                                Start Learning
+                            </a>
+                            <a href="#ai-tools" class="px-8 py-4 border border-white/20 hover:border-swiss-accent hover:text-swiss-accent text-white text-sm uppercase tracking-widest font-bold transition-colors">
+                                Analyze Photo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum" class="py-32 bg-swiss-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 pl-6 border-l-4 border-swiss-accent">Curriculum</h2>
+            
+            <!-- Level Tabs -->
+            <div class="flex flex-wrap gap-4 mb-12 border-b border-white/10 pb-4 sticky top-20 bg-swiss-black z-30 pt-4">
+                <template x-for="level in curriculum.levels" :key="level.id">
+                    <button @click="currentLevel = level.id" 
+                            :class="{'text-swiss-accent border-swiss-accent': currentLevel === level.id, 'text-zinc-500 border-transparent hover:text-white': currentLevel !== level.id}"
+                            class="pb-4 px-2 border-b-2 text-sm uppercase tracking-widest transition-colors font-medium">
+                        <span x-text="level.title"></span>
+                        <span class="text-xs ml-2 opacity-50" x-text="getProgress(level.id) + '%'"></span>
+                    </button>
+                </template>
+            </div>
+
+            <!-- Lessons Grid -->
+            <div class="grid grid-cols-1 gap-8">
+                <template x-for="level in curriculum.levels" :key="level.id">
+                    <div x-show="currentLevel === level.id" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                        
+                        <div class="mb-8">
+                            <p class="text-xl text-zinc-400 mb-4" x-text="level.description"></p>
+                            <!-- Progress Bar -->
+                            <div class="w-full bg-swiss-surface h-1 mt-4">
+                                <div class="bg-swiss-accent h-1 transition-all duration-1000" :style="'width: ' + getProgress(level.id) + '%'"></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <template x-for="lesson in level.lessons" :key="lesson.id">
+                                <div class="bg-swiss-surface border border-white/5 hover:border-swiss-accent/50 transition-colors group">
+                                    <!-- Header -->
+                                    <div @click="toggleLesson(lesson.id)" class="p-8 cursor-pointer flex justify-between items-start">
+                                        <div class="flex items-start gap-6">
+                                            <span class="text-swiss-accent font-mono text-sm pt-1" x-text="String(lesson.id).padStart(2, '0')"></span>
+                                            <div>
+                                                <h3 class="text-2xl font-bold mb-2 group-hover:text-white transition-colors" x-text="lesson.title"></h3>
+                                                <div class="flex gap-4 text-xs text-zinc-500 font-mono uppercase tracking-wider">
+                                                    <span x-text="lesson.duration"></span>
+                                                    <span>•</span>
+                                                    <span x-text="isCompleted(lesson.id) ? 'Completed' : 'Pending'" :class="isCompleted(lesson.id) ? 'text-green-500' : ''"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="text-zinc-500 group-hover:text-swiss-accent transition-colors">
+                                            <svg class="w-6 h-6 transform transition-transform" :class="expandedLesson === lesson.id ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Body -->
+                                    <div x-show="expandedLesson === lesson.id" x-collapse>
+                                        <div class="px-8 pb-8 pt-0 border-t border-white/5 mt-4">
+                                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-8">
+                                                <!-- Content -->
+                                                <div class="lg:col-span-7 space-y-8">
+                                                    <div>
+                                                        <h4 class="text-xs uppercase tracking-widest text-swiss-accent mb-4">Objectives</h4>
+                                                        <ul class="list-disc list-inside text-zinc-400 space-y-2">
+                                                            <template x-for="obj in lesson.objectives">
+                                                                <li x-text="obj"></li>
+                                                            </template>
+                                                        </ul>
+                                                    </div>
+                                                    
+                                                    <div>
+                                                        <h4 class="text-xs uppercase tracking-widest text-swiss-accent mb-4">Content</h4>
+                                                        <p class="text-zinc-300 leading-relaxed" x-text="lesson.content"></p>
+                                                    </div>
+
+                                                    <div class="bg-white/5 p-6 border-l-2 border-swiss-accent">
+                                                        <h4 class="text-xs uppercase tracking-widest text-white mb-2">Pro Tip</h4>
+                                                        <p class="text-zinc-400 italic" x-text="lesson.pro_tip"></p>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Sidebar/Media -->
+                                                <div class="lg:col-span-5 space-y-8">
+                                                    <div class="aspect-video bg-black w-full overflow-hidden border border-white/10">
+                                                        <iframe class="w-full h-full" :src="lesson.video" frameborder="0" allowfullscreen></iframe>
+                                                    </div>
+                                                    
+                                                    <div>
+                                                        <h4 class="text-xs uppercase tracking-widest text-swiss-accent mb-4">Assignment</h4>
+                                                        <div class="bg-swiss-elevated p-6">
+                                                            <p class="text-white mb-4" x-text="lesson.assignment"></p>
+                                                            <button @click.stop="toggleComplete(lesson.id)" 
+                                                                    class="w-full py-3 text-xs uppercase tracking-widest font-bold border transition-colors"
+                                                                    :class="isCompleted(lesson.id) ? 'bg-green-900/20 border-green-900 text-green-500' : 'border-white/20 hover:bg-swiss-accent hover:border-swiss-accent text-white'">
+                                                                <span x-text="isCompleted(lesson.id) ? 'Completed' : 'Mark as Complete'"></span>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="py-32 bg-swiss-surface relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-4xl font-bold mb-16 pl-6 border-l-4 border-swiss-accent">History of Photography</h2>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical Line -->
+                <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-white/20"></div>
+
+                <!-- Timeline Items -->
+                <div class="space-y-24">
+                    <!-- Item 1 -->
+                    <div class="relative flex flex-col md:flex-row gap-8 md:gap-0">
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <h3 class="text-4xl font-mono text-white mb-2">1826</h3>
+                            <h4 class="text-xl text-swiss-accent mb-4">View from the Window at Le Gras</h4>
+                        </div>
+                        <div class="absolute left-[-5px] md:left-1/2 transform md:-translate-x-1/2 top-2 w-3 h-3 bg-black border-2 border-swiss-accent rounded-full z-20"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="bg-black p-4 border border-white/10 mb-4">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/View_from_the_Window_at_Le_Gras_enhanced.jpg" alt="First Photograph" class="w-full grayscale hover:grayscale-0 transition-all duration-500">
+                            </div>
+                            <p class="text-zinc-400">Joseph Nicéphore Niépce creates the first permanent photograph using bitumen of Judea on a pewter plate. Exposure time: 8 hours.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="relative flex flex-col md:flex-row-reverse gap-8 md:gap-0">
+                        <div class="md:w-1/2 md:pl-12">
+                            <h3 class="text-4xl font-mono text-white mb-2">1900</h3>
+                            <h4 class="text-xl text-swiss-accent mb-4">The Kodak Brownie</h4>
+                        </div>
+                        <div class="absolute left-[-5px] md:left-1/2 transform md:-translate-x-1/2 top-2 w-3 h-3 bg-black border-2 border-swiss-accent rounded-full z-20"></div>
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <div class="bg-black p-4 border border-white/10 mb-4 inline-block w-full">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Kodak_Brownie_No_2_Box_Camera.jpg" alt="Kodak Brownie" class="w-full grayscale hover:grayscale-0 transition-all duration-500">
+                            </div>
+                            <p class="text-zinc-400">George Eastman introduces the Brownie, making photography accessible to the masses. "You press the button, we do the rest."</p>
+                        </div>
+                    </div>
+                     <!-- Item 3 -->
+                     <div class="relative flex flex-col md:flex-row gap-8 md:gap-0">
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <h3 class="text-4xl font-mono text-white mb-2">1925</h3>
+                            <h4 class="text-xl text-swiss-accent mb-4">Leica I</h4>
+                        </div>
+                        <div class="absolute left-[-5px] md:left-1/2 transform md:-translate-x-1/2 top-2 w-3 h-3 bg-black border-2 border-swiss-accent rounded-full z-20"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="bg-black p-4 border border-white/10 mb-4">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/Leica_I_vom_Museum_of_Technology_in_Kosice%2C_Slowakei.jpg" alt="Leica I" class="w-full grayscale hover:grayscale-0 transition-all duration-500">
+                            </div>
+                            <p class="text-zinc-400">Oskar Barnack revolutionizes photography with the 35mm format, allowing photographers to capture life dynamically and candidly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Tools Section -->
+    <section id="ai-tools" class="py-32 bg-swiss-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 pl-6 border-l-4 border-swiss-accent">AI Studio</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <!-- Style Quiz -->
+                <div class="bg-swiss-surface border border-white/10 p-8" x-data="{
+                    step: 0,
+                    scores: { 'Landscape': 0, 'Portrait': 0, 'Street': 0, 'Fine Art': 0 },
+                    questions: [
+                        { q: 'What catches your eye first?', options: [
+                            { t: 'Dramatic Mountains', type: 'Landscape' },
+                            { t: 'Interesting Faces', type: 'Portrait' },
+                            { t: 'City Chaos', type: 'Street' },
+                            { t: 'Abstract Shapes', type: 'Fine Art' }
+                        ]},
+                        { q: 'Your ideal Saturday is?', options: [
+                            { t: 'Hiking alone', type: 'Landscape' },
+                            { t: 'Coffee with friends', type: 'Portrait' },
+                            { t: 'People watching', type: 'Street' },
+                            { t: 'Visiting a museum', type: 'Fine Art' }
+                        ]},
+                        { q: 'Choose a lighting style:', options: [
+                            { t: 'Golden Sunrise', type: 'Landscape' },
+                            { t: 'Soft Window Light', type: 'Portrait' },
+                            { t: 'Hard Contrast', type: 'Street' },
+                            { t: 'Moody Shadows', type: 'Fine Art' }
+                        ]}
+                    ],
+                    result: ''
+                }">
+                    <h3 class="text-2xl font-bold mb-6 text-white">Find Your Style</h3>
+                    
+                    <div x-show="step < questions.length">
+                        <p class="text-zinc-400 mb-8" x-text="questions[step].q"></p>
+                        <div class="space-y-4">
+                            <template x-for="opt in questions[step].options">
+                                <button @click="scores[opt.type]++; step++" 
+                                        class="w-full text-left p-4 border border-white/10 hover:border-swiss-accent hover:bg-swiss-elevated transition-colors text-sm uppercase tracking-wider">
+                                    <span x-text="opt.t"></span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div x-show="step === questions.length">
+                        <div class="text-center py-8">
+                            <p class="text-zinc-500 uppercase tracking-widest mb-2">Your dominant style is</p>
+                            <h4 class="text-4xl font-bold text-swiss-accent mb-6" x-text="Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b)"></h4>
+                            <p class="text-zinc-400 mb-8">You have a natural eye for this genre. Check the curriculum for specialized lessons.</p>
+                            <button @click="step = 0; scores = { 'Landscape': 0, 'Portrait': 0, 'Street': 0, 'Fine Art': 0 }" 
+                                    class="px-8 py-3 bg-white text-black font-bold uppercase tracking-widest hover:bg-zinc-200">
+                                Retake Quiz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Photo Analyzer -->
+                <div class="bg-swiss-surface border border-white/10 p-8" x-data="{
+                    analyzing: false,
+                    result: null,
+                    imagePreview: null,
+                    handleFile(e) {
+                        const file = e.target.files[0];
+                        if (!file) return;
+                        this.imagePreview = URL.createObjectURL(file);
+                        this.analyzing = true;
+                        this.result = null;
+                        setTimeout(() => {
+                            this.analyzing = false;
+                            this.result = {
+                                composition: Math.floor(Math.random() * 20) + 80,
+                                exposure: Math.floor(Math.random() * 20) + 75,
+                                color: Math.floor(Math.random() * 20) + 85,
+                                feedback: [
+                                    'Strong leading lines detected.',
+                                    'Excellent rule of thirds usage.',
+                                    'Exposure is well balanced.',
+                                    'Color harmony is analogous.'
+                                ]
+                            };
+                        }, 2000);
+                    }
+                }">
+                    <h3 class="text-2xl font-bold mb-6 text-white">AI Photo Analyzer</h3>
+                    
+                    <div class="border-2 border-dashed border-white/10 hover:border-swiss-accent transition-colors p-8 text-center relative h-64 flex items-center justify-center">
+                        <input type="file" @change="handleFile" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*">
+                        
+                        <div x-show="!imagePreview" class="pointer-events-none">
+                            <svg class="w-12 h-12 text-zinc-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <p class="text-zinc-500 uppercase tracking-widest text-xs">Drop image here or click to upload</p>
+                        </div>
+                        
+                        <img x-show="imagePreview" :src="imagePreview" class="absolute inset-0 w-full h-full object-contain bg-black p-2">
+                        
+                        <div x-show="analyzing" class="absolute inset-0 bg-black/80 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-12 h-12 border-4 border-swiss-accent border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                                <p class="text-swiss-accent uppercase tracking-widest text-xs animate-pulse">Analyzing...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div x-show="result" class="mt-8 space-y-6" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-white" x-text="result.composition"></div>
+                                <div class="text-[10px] uppercase text-zinc-500 mt-1">Composition</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-white" x-text="result.exposure"></div>
+                                <div class="text-[10px] uppercase text-zinc-500 mt-1">Exposure</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-white" x-text="result.color"></div>
+                                <div class="text-[10px] uppercase text-zinc-500 mt-1">Color</div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <template x-for="item in result.feedback">
+                                <div class="flex items-center text-sm text-zinc-400">
+                                    <svg class="w-4 h-4 text-swiss-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span x-text="item"></span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-32 bg-swiss-surface">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 pl-6 border-l-4 border-swiss-accent">Student Gallery</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-swiss-black py-24 border-t border-white/10">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <div class="text-xl font-bold tracking-widest uppercase mb-6">Photography<br>Curriculum</div>
+                <p class="text-zinc-500 text-sm">© 2024 Master Photography.<br>All rights reserved.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-widest mb-6 text-xs">Learn</h4>
+                <ul class="space-y-4 text-zinc-500 text-sm">
+                    <li><a href="#" class="hover:text-swiss-accent">Beginner</a></li>
+                    <li><a href="#" class="hover:text-swiss-accent">Intermediate</a></li>
+                    <li><a href="#" class="hover:text-swiss-accent">Advanced</a></li>
+                    <li><a href="#" class="hover:text-swiss-accent">Professional</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-widest mb-6 text-xs">Resources</h4>
+                <ul class="space-y-4 text-zinc-500 text-sm">
+                    <li><a href="#" class="hover:text-swiss-accent">Gear Guide</a></li>
+                    <li><a href="#" class="hover:text-swiss-accent">Software</a></li>
+                    <li><a href="#" class="hover:text-swiss-accent">Community</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-widest mb-6 text-xs">Connect</h4>
+                <div class="flex space-x-4">
+                   <!-- Icons would go here -->
+                   <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-white transition-colors">IG</a>
+                   <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-white transition-colors">YT</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+</body>
+</html>

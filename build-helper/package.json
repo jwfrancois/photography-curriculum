@@ -1,0 +1,7 @@
+{
+  "name": "build-helper",
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "cd /workspace/photography-curriculum && mkdir -p public/images && cp /workspace/imgs/vintage-leica-camera-black-and-white-macro.jpg public/images/hero_camera.jpg 2>/dev/null || true && cp /workspace/imgs/atmospheric-darkroom-red-safelight-developing.jpg public/images/darkroom.jpg 2>/dev/null || true && cp /workspace/imgs/ansel-adams-high-sierra-yosemite-landscape-bw.jpg public/images/landscape_master.jpg 2>/dev/null || true && pnpm build"
+  }
+}

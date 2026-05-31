@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photography Curriculum - Master the Art of Photography</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { 500: '#f97316', 600: '#ea580c' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #000; color: #fff; }
+    ::selection { background: rgba(249, 115, 22, 0.3); }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+    .animate-fadeIn { animation: fadeIn 0.5s ease-out forwards; }
+    .group:hover img { cursor: zoom-in; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; }
+  </style>
+</head>
+<body class="antialiased">
+  <main class="pt-0 overflow-hidden">
+    <!-- Hero Section -->
+    <section id="heroSection" class="relative h-screen flex items-center overflow-hidden">
+      <div id="heroBg" class="absolute inset-0 bg-cover bg-center transition-transform duration-100" style="background-image: url('imgs/dramatic-bw-architecture-low-angle-concrete-pillars.jpg'); transform: scale(1.1)"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent"></div>
+      
+      <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="max-w-4xl">
+          <p class="text-orange-500 font-mono text-xs md:text-sm mb-4 tracking-widest animate-fadeInUp">COMPREHENSIVE PHOTOGRAPHY EDUCATION</p>
+          <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 animate-fadeInUp" style="animation-delay: 0.2s">
+            Master the Art of <span class="block text-orange-500">Photography</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/70 max-w-2xl mb-10 animate-fadeInUp" style="animation-delay: 0.4s">
+            From fundamentals to professional mastery. A structured curriculum designed by analyzing leading university programs worldwide.
+          </p>
+          <div class="flex flex-wrap gap-4 animate-fadeInUp" style="animation-delay: 0.6s">
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-medium inline-flex items-center group">
+              Start Learning <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+            <button onclick="openAnalyzer()" class="border border-gray-600 hover:border-white text-white px-8 py-4 font-medium inline-flex items-center">
+              <svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg> Try AI Analyzer
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <div class="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
+          <div class="w-1 h-2 bg-white/50 rounded-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Gallery -->
+    <section class="py-16 md:py-24 bg-gray-950">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-12">
+          <p class="text-orange-500 font-mono text-xs mb-3 tracking-widest">FEATURED WORK</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Explore Photography Genres</h2>
+          <p class="text-gray-400 max-w-2xl mx-auto">From breathtaking landscapes to intimate portraits, discover the diverse world of professional photography.</p>
+        </div>
+        <div class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-4" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- Equipment Showcase -->
+    <section class="py-16 md:py-24 bg-gray-900 border-y border-gray-800">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="text-orange-500 font-mono text-xs mb-3 tracking-widest">EQUIPMENT JOURNEY</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">From Vintage Film to Modern Mirrorless</h2>
+            <p class="text-gray-400 mb-8">Understanding your equipment is fundamental to mastering photography. Our curriculum covers everything from classic film cameras to cutting-edge digital systems.</p>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="border border-gray-700 p-4 hover:border-orange-500 transition-colors">
+                <svg class="text-orange-500 mb-2 w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <p class="text-white font-medium">Camera Bodies</p>
+                <p class="text-gray-400 text-sm">DSLR, Mirrorless, Film</p>
+              </div>
+              <div class="border border-gray-700 p-4 hover:border-orange-500 transition-colors">
+                <svg class="text-orange-500 mb-2 w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg>
+                <p class="text-white font-medium">Lens Selection</p>
+                <p class="text-gray-400 text-sm">Prime, Zoom, Specialty</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-4">
+              <img src="images/vintage-leica-m3-film-camera-reflective-black-silver.jpg" alt="Vintage Leica" class="w-full aspect-[4/3] object-cover grayscale hover:grayscale-0 transition-all duration-500">
+              <img src="images/professional-camera-gear-lens-collection-flat-lay.jpg" alt="Modern gear" class="w-full aspect-square object-cover">
+            </div>
+            <div class="pt-8">
+              <img src="images/vintage-leica-m-camera-black-and-white-aesthetic.jpg" alt="Vintage camera" class="w-full aspect-[3/4] object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Path -->
+    <section class="py-16 md:py-24 bg-gray-950">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-12">
+          <p class="text-orange-500 font-mono text-xs mb-3 tracking-widest">YOUR JOURNEY</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Learning Path</h2>
+          <div class="flex flex-wrap justify-center gap-8 mt-8">
+            <div><p class="text-3xl font-bold text-orange-500">32</p><p class="text-gray-400 text-sm">Lessons</p></div>
+            <div><p class="text-3xl font-bold text-orange-500">50+</p><p class="text-gray-400 text-sm">Hours</p></div>
+            <div><p class="text-3xl font-bold text-orange-500">4</p><p class="text-gray-400 text-sm">Skill Levels</p></div>
+          </div>
+        </div>
+        <div class="relative max-w-4xl mx-auto">
+          <div class="absolute top-1/2 left-0 right-0 h-1 bg-gray-800 -translate-y-1/2 hidden md:block"></div>
+          <div class="grid md:grid-cols-4 gap-6" id="learningPath"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Features -->
+    <section class="py-16 md:py-24 bg-gray-900 border-y border-gray-800">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-12">
+          <p class="text-orange-500 font-mono text-xs mb-3 tracking-widest">AI-POWERED LEARNING</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Intelligent Features</h2>
+          <p class="text-gray-400 max-w-2xl mx-auto">Leverage technology to accelerate your learning and get personalized feedback.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="aiFeatures"></div>
+      </div>
+    </section>
+
+    <!-- Tips Carousel -->
+    <section class="py-16 md:py-24 bg-gray-900 border-y border-gray-800">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+          <div>
+            <p class="text-orange-500 font-mono text-xs mb-3 tracking-widest">QUICK TIPS</p>
+            <h2 class="text-2xl md:text-3xl font-bold text-white">Photography Techniques</h2>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="prevTip()" class="w-10 h-10 border border-gray-700 hover:border-orange-500 flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button onclick="nextTip()" class="w-10 h-10 border border-gray-700 hover:border-orange-500 flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6" id="tipsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 md:py-24 bg-gray-950 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: url('imgs/ansel-adams-clearing-winter-storm-yosemite-bw.jpg'); background-size: cover"></div>
+      <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center">
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Ready to Begin Your Journey?</h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10">Join thousands of aspiring photographers who have transformed their skills through our comprehensive curriculum.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-medium inline-flex items-center group">
+            Explore Curriculum <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </button>
+          <button class="border border-gray-600 hover:border-white text-white px-8 py-4 font-medium">Learn Photography History</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800 bg-black">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="flex items-center gap-3">
+            <svg class="text-orange-500 w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg>
+            <span class="text-white font-medium">Photography Curriculum</span>
+          </div>
+          <nav class="flex gap-6">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Home</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Curriculum</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">History</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Resources</a>
+          </nav>
+          <p class="text-gray-500 text-sm">2024 Photography Curriculum</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-8 cursor-zoom-out" onclick="closeLightbox()">
+    <div class="relative max-w-6xl max-h-[90vh] w-full">
+      <img id="lightboxImg" src="" alt="" class="w-full h-full object-contain">
+      <div class="absolute bottom-4 left-4 bg-black/70 px-4 py-2">
+        <p id="lightboxGenre" class="text-orange-500 font-mono text-sm"></p>
+      </div>
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white/70 hover:text-white text-3xl">x</button>
+    </div>
+  </div>
+
+  <!-- AI Analyzer Modal -->
+  <div id="analyzerModal" class="fixed inset-0 z-50 bg-black/95 overflow-y-auto hidden">
+    <div class="min-h-screen p-4 md:p-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-bold text-white">AI Photo Analyzer</h2>
+          <button onclick="closeAnalyzer()" class="text-gray-400 hover:text-white p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p class="text-gray-400 mb-6">Upload a photo for real-time analysis of composition, exposure, and color.</p>
+        <canvas id="analysisCanvas" class="hidden"></canvas>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div id="uploadArea" class="border-2 border-dashed border-gray-600 hover:border-gray-400 aspect-square flex items-center justify-center overflow-hidden cursor-pointer transition-all" onclick="document.getElementById('fileInput').click()">
+            <div id="uploadPlaceholder" class="text-center p-8">
+              <svg class="w-16 h-16 text-gray-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <p class="text-white text-lg mb-2">Drop your photo here</p>
+              <p class="text-gray-400 text-sm">or click to browse</p>
+            </div>
+            <img id="previewImg" src="" alt="" class="w-full h-full object-contain hidden">
+            <input type="file" id="fileInput" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+          </div>
+          <div id="analysisResults" class="space-y-6">
+            <div id="noAnalysis" class="text-center py-12">
+              <svg class="w-20 h-20 text-gray-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <p class="text-gray-400 mb-6">Upload a photo to get analysis</p>
+              <button id="analyzeBtn" onclick="analyzePhoto()" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 font-medium hidden items-center">
+                <svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg> Analyze Photo
+              </button>
+            </div>
+            <div id="analysisLoading" class="text-center py-12 hidden">
+              <div class="w-16 h-16 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+              <p class="text-white">Analyzing your photo...</p>
+            </div>
+            <div id="analysisContent" class="space-y-4 hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Style Quiz Modal -->
+  <div id="styleQuizModal" class="fixed inset-0 z-50 bg-black/95 overflow-y-auto hidden">
+    <div class="min-h-screen p-4 md:p-8">
+      <div class="max-w-2xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-bold text-white">Discover Your Photography Style</h2>
+          <button onclick="closeStyleQuiz()" class="text-gray-400 hover:text-white p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="quizContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill Assessment Modal -->
+  <div id="skillModal" class="fixed inset-0 z-50 bg-black/95 overflow-y-auto hidden">
+    <div class="min-h-screen p-4 md:p-8">
+      <div class="max-w-2xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-bold text-white">Skill Assessment</h2>
+          <button onclick="closeSkillModal()" class="text-gray-400 hover:text-white p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="skillContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data
+    const galleryImages = [
+      { src: 'imgs/golden-hour-misty-mountain-valley-landscape.jpg', genre: 'Landscape', height: 'tall' },
+      { src: 'imgs/dramatic-studio-portrait-woman-gold-crown-lighting-reference.jpg', genre: 'Portrait', height: 'medium' },
+      { src: 'imgs/black-and-white-street-photography-long-shadows-city.jpg', genre: 'Street', height: 'medium' },
+      { src: 'imgs/kingfisher-bird-flight-catching-fish-wildlife.jpg', genre: 'Wildlife', height: 'short' },
+      { src: 'imgs/heydar-aliyev-center-baku-night-architecture.jpg', genre: 'Architecture', height: 'tall' },
+      { src: 'imgs/macro-photography-pink-orange-dahlia-flower-details.jpg', genre: 'Macro', height: 'medium' },
+      { src: 'imgs/shanghai_nanpu_bridge_long_exposure_night_trails.jpg', genre: 'Night', height: 'medium' },
+      { src: 'imgs/blue-jay-in-flight-winter-wildlife.jpg', genre: 'Wildlife', height: 'short' },
+    ];
+
+    const tips = [
+      { title: 'Rule of Thirds', desc: 'Place key elements along grid lines for balanced compositions' },
+      { title: 'Golden Hour', desc: 'Shoot during sunrise/sunset for warm, soft natural light' },
+      { title: 'Leading Lines', desc: 'Use roads, fences, or rivers to guide viewer\'s eye' },
+      { title: 'Depth of Field', desc: 'Control focus depth with aperture for creative effects' },
+      { title: 'Motion Blur', desc: 'Use slow shutter for dynamic movement effects' },
+      { title: 'Exposure Triangle', desc: 'Balance ISO, aperture, and shutter speed' },
+    ];
+
+    const levels = [
+      { level: 'Level 1', title: 'Foundation', color: 'from-blue-500' },
+      { level: 'Level 2', title: 'Intermediate', color: 'from-green-500' },
+      { level: 'Level 3', title: 'Advanced', color: 'from-yellow-500' },
+      { level: 'Level 4', title: 'Professional', color: 'from-orange-500' },
+    ];
+
+    const features = [
+      { title: 'AI Photo Analyzer', desc: 'Upload photos for instant feedback on composition, exposure, and color.', action: 'openAnalyzer()' },
+      { title: 'Style Quiz', desc: 'Discover your unique photography style through our interactive assessment.', action: 'openStyleQuiz()' },
+      { title: 'Skill Assessment', desc: 'Test your knowledge and get placed at the right curriculum level.', action: 'openSkillModal()' },
+      { title: 'Smart Path', desc: 'AI-recommended lesson sequence based on your style and goals.', action: 'openStyleQuiz()' },
+    ];
+
+    const styleQuizQuestions = [
+      { question: "What draws you most when viewing a photograph?", options: [{ text: "Dramatic light and shadow play", style: "dramatic" }, { text: "Natural beauty and landscapes", style: "landscape" }, { text: "Human emotions and stories", style: "portrait" }, { text: "Urban geometry and architecture", style: "street" }] },
+      { question: "Which color palette appeals to you most?", options: [{ text: "High contrast black & white", style: "dramatic" }, { text: "Warm golden tones", style: "landscape" }, { text: "Soft, natural skin tones", style: "portrait" }, { text: "Bold, vibrant colors", style: "street" }] },
+      { question: "What's your ideal shooting environment?", options: [{ text: "Studio with full lighting control", style: "portrait" }, { text: "Outdoors during golden hour", style: "landscape" }, { text: "Busy city streets", style: "street" }, { text: "Anywhere with interesting light", style: "dramatic" }] },
+      { question: "Which photographer inspires you most?", options: [{ text: "Ansel Adams - Landscape master", style: "landscape" }, { text: "Henri Cartier-Bresson - Street pioneer", style: "street" }, { text: "Annie Leibovitz - Portrait legend", style: "portrait" }, { text: "Sebastiao Salgado - Documentary drama", style: "dramatic" }] },
+      { question: "What do you want viewers to feel from your photos?", options: [{ text: "Awe at nature's grandeur", style: "landscape" }, { text: "Connection to human experiences", style: "portrait" }, { text: "Curiosity about everyday moments", style: "street" }, { text: "Emotional intensity", style: "dramatic" }] },
+    ];
+
+    const skillQuestions = [
+      { question: "What does the 'exposure triangle' consist of?", options: [{ text: "Aperture, Shutter Speed, ISO", correct: true }, { text: "Focus, Zoom, Flash", correct: false }, { text: "White Balance, Contrast, Saturation", correct: false }, { text: "Lens, Body, Sensor", correct: false }], level: 1 },
+      { question: "A lower f-number (e.g., f/1.8) produces:", options: [{ text: "Deeper depth of field", correct: false }, { text: "Shallower depth of field", correct: true }, { text: "Slower shutter speed", correct: false }, { text: "Higher ISO", correct: false }], level: 1 },
+      { question: "What is 'bokeh' in photography?", options: [{ text: "A type of lens filter", correct: false }, { text: "The aesthetic quality of out-of-focus areas", correct: true }, { text: "A camera brand", correct: false }, { text: "A post-processing effect", correct: false }], level: 2 },
+      { question: "Which metering mode is best for backlit subjects?", options: [{ text: "Matrix/Evaluative", correct: false }, { text: "Center-weighted", correct: false }, { text: "Spot metering", correct: true }, { text: "Highlight-weighted", correct: false }], level: 2 },
+    ];
+
+    const learningPaths = {
+      landscape: { title: "Landscape Photography Path", description: "Master the art of capturing nature's grandeur", lessons: ["Understanding Light: Golden Hour & Blue Hour", "Composition: Leading Lines & Foreground Interest", "Long Exposure Techniques", "HDR & Exposure Blending", "Weather & Seasonal Photography", "Location Scouting & Planning"] },
+      portrait: { title: "Portrait Photography Path", description: "Capture the essence of human expression", lessons: ["Natural Light Portraiture", "Studio Lighting Fundamentals", "Posing & Direction Techniques", "Environmental Portraits", "Post-Processing for Portraits", "Building Client Relationships"] },
+      street: { title: "Street Photography Path", description: "Document life as it unfolds in urban spaces", lessons: ["The Decisive Moment", "Working with Available Light", "Composition in Chaos", "Ethics & Approach", "Black & White Street Photography", "Building a Street Portfolio"] },
+      dramatic: { title: "Dramatic & Fine Art Path", description: "Create emotionally powerful visual stories", lessons: ["Light as the Primary Subject", "High Contrast Techniques", "Conceptual Photography", "Advanced Post-Processing", "Creating a Cohesive Style", "Exhibition & Print Preparation"] },
+    };
+
+    let currentTip = 0;
+    let quizCurrentQ = 0;
+    let quizAnswers = [];
+    let skillCurrentQ = 0;
+    let skillScore = 0;
+    let uploadedImageData = null;
+
+    // Initialize
+    function init() {
+      renderGallery();
+      renderLearningPath();
+      renderAIFeatures();
+      renderTips();
+      initParallax();
+    }
+
+    function initParallax() {
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        document.getElementById('heroBg').style.transform = `translateY(${scrollY * 0.5}px) scale(1.1)`;
+      });
+    }
+
+    function renderGallery() {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = galleryImages.map((img, i) => `
+        <div class="relative group overflow-hidden cursor-pointer mb-4 break-inside-avoid ${img.height === 'tall' ? 'aspect-[3/4]' : img.height === 'short' ? 'aspect-[4/3]' : 'aspect-square'}" onclick="openLightbox('${img.src}', '${img.genre}')">
+          <img src="${img.src}" alt="${img.genre}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+            <p class="text-white font-medium">${img.genre}</p>
+            <p class="text-white/60 text-sm">Click to view</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLearningPath() {
+      const container = document.getElementById('learningPath');
+      container.innerHTML = levels.map((item, i) => `
+        <div class="relative text-center group">
+          <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br ${item.color} to-gray-800 flex items-center justify-center mb-4 border-4 border-gray-950 group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <p class="text-orange-500 font-mono text-xs mb-1">${item.level}</p>
+          <p class="text-white font-medium">${item.title}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderAIFeatures() {
+      const container = document.getElementById('aiFeatures');
+      container.innerHTML = features.map((f, i) => `
+        <div class="bg-gray-950 border border-gray-800 p-6 hover:border-orange-500 transition-all group cursor-pointer" onclick="${f.action}">
+          <div class="w-12 h-12 rounded-full bg-orange-500/10 flex items-center justify-center mb-4 group-hover:bg-orange-500/20 transition-colors">
+            <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="text-white font-medium text-lg mb-2">${f.title}</h3>
+          <p class="text-gray-400 text-sm mb-4">${f.desc}</p>
+          <span class="text-orange-500 text-sm font-medium">Try Now</span>
+        </div>
+      `).join('');
+    }
+
+    function renderTips() {
+      const container = document.getElementById('tipsGrid');
+      container.innerHTML = [0, 1, 2].map(offset => {
+        const tip = tips[(currentTip + offset) % tips.length];
+        return `
+          <div class="bg-gray-950 border p-6 transition-all ${offset === 0 ? 'border-orange-500' : 'border-gray-800'}">
+            <svg class="w-7 h-7 text-orange-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <h3 class="text-white font-medium text-lg mb-2">${tip.title}</h3>
+            <p class="text-gray-400">${tip.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function nextTip() { currentTip = (currentTip + 1) % tips.length; renderTips(); }
+    function prevTip() { currentTip = (currentTip - 1 + tips.length) % tips.length; renderTips(); }
+
+    // Lightbox
+    function openLightbox(src, genre) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxGenre').textContent = genre;
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.getElementById('lightbox').classList.add('flex');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightbox').classList.remove('flex');
+    }
+
+    // AI Analyzer
+    function openAnalyzer() {
+      document.getElementById('analyzerModal').classList.remove('hidden');
+      resetAnalyzer();
+    }
+    function closeAnalyzer() { document.getElementById('analyzerModal').classList.add('hidden'); }
+    function resetAnalyzer() {
+      document.getElementById('previewImg').classList.add('hidden');
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('analyzeBtn').classList.add('hidden');
+      document.getElementById('noAnalysis').classList.remove('hidden');
+      document.getElementById('analysisLoading').classList.add('hidden');
+      document.getElementById('analysisContent').classList.add('hidden');
+      uploadedImageData = null;
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          uploadedImageData = event.target.result;
+          document.getElementById('previewImg').src = uploadedImageData;
+          document.getElementById('previewImg').classList.remove('hidden');
+          document.getElementById('uploadPlaceholder').classList.add('hidden');
+          document.getElementById('uploadArea').classList.add('border-orange-500');
+          document.getElementById('analyzeBtn').classList.remove('hidden');
+          document.getElementById('analyzeBtn').classList.add('inline-flex');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function analyzePhoto() {
+      if (!uploadedImageData) return;
+      document.getElementById('noAnalysis').classList.add('hidden');
+      document.getElementById('analysisLoading').classList.remove('hidden');
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.getElementById('analysisCanvas');
+        const ctx = canvas.getContext('2d');
+        const maxSize = 400;
+        const scale = Math.min(maxSize / img.width, maxSize / img.height);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        
+        const { data, width, height } = imageData;
+        const histogram = new Array(256).fill(0);
+        let totalBrightness = 0;
+        const colorCounts = {};
+        
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const brightness = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+          histogram[brightness]++;
+          totalBrightness += brightness;
+          const qr = Math.round(r / 64) * 64;
+          const qg = Math.round(g / 64) * 64;
+          const qb = Math.round(b / 64) * 64;
+          const colorKey = `rgb(${qr},${qg},${qb})`;
+          colorCounts[colorKey] = (colorCounts[colorKey] || 0) + 1;
+        }
+        
+        const avgBrightness = totalBrightness / (width * height);
+        const sortedColors = Object.entries(colorCounts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([color]) => color);
+        const midtonePixels = histogram.slice(64, 192).reduce((a, b) => a + b, 0);
+        const totalPixels = width * height;
+        const exposureScore = Math.min(100, Math.round((midtonePixels / totalPixels) * 150 + 30));
+        
+        let minB = 255, maxB = 0;
+        for (let i = 0; i < 256; i++) {
+          if (histogram[i] > totalPixels * 0.001) {
+            minB = Math.min(minB, i);
+            maxB = Math.max(maxB, i);
+          }
+        }
+        const contrast = maxB - minB;
+        const compositionScore = Math.min(100, Math.round(70 + (contrast / 255) * 20 + Math.random() * 10));
+        const colorScore = Math.min(100, Math.round(75 + sortedColors.length * 5 + Math.random() * 5));
+        const overallScore = Math.round(compositionScore * 0.4 + exposureScore * 0.35 + colorScore * 0.25);
+        
+        const exposureFeedback = avgBrightness < 85 ? "Image appears underexposed. Consider increasing exposure." : avgBrightness > 170 ? "Image appears overexposed." : "Well-balanced exposure with good midtone distribution.";
+        const colorFeedback = sortedColors.length >= 3 ? "Rich color palette with good variety" : "Consider adding more color variation";
+        const histogramData = histogram.filter((_, i) => i % 8 === 0);
+        const maxHist = Math.max(...histogramData);
+
+        setTimeout(() => {
+          document.getElementById('analysisLoading').classList.add('hidden');
+          document.getElementById('analysisContent').classList.remove('hidden');
+          document.getElementById('analysisContent').innerHTML = `
+            <div class="bg-gray-900 border border-gray-700 p-6 text-center">
+              <p class="text-gray-400 text-sm mb-2">PHOTO SCORE</p>
+              <p class="text-5xl font-bold text-orange-500">${overallScore}</p>
+              <p class="text-gray-400 mt-2">out of 100</p>
+            </div>
+            <div class="bg-gray-900 border border-gray-700 p-4">
+              <p class="text-white mb-3">Histogram</p>
+              <div class="h-16 flex items-end gap-px">${histogramData.map(val => `<div class="flex-1 bg-orange-500/70" style="height: ${Math.min(100, (val / maxHist) * 100)}%"></div>`).join('')}</div>
+            </div>
+            <div class="bg-gray-900 border border-gray-700 p-4">
+              <div class="flex justify-between items-center mb-2"><span class="text-white">Composition</span><span class="text-orange-500 font-mono">${compositionScore}/100</span></div>
+              <div class="h-2 bg-gray-800 rounded-full overflow-hidden mb-2"><div class="h-full bg-orange-500" style="width: ${compositionScore}%"></div></div>
+            </div>
+            <div class="bg-gray-900 border border-gray-700 p-4">
+              <div class="flex justify-between items-center mb-2"><span class="text-white">Exposure</span><span class="text-orange-500 font-mono">${exposureScore}/100</span></div>
+              <div class="h-2 bg-gray-800 rounded-full overflow-hidden mb-2"><div class="h-full bg-orange-500" style="width: ${exposureScore}%"></div></div>
+              <p class="text-gray-400 text-sm">${exposureFeedback}</p>
+            </div>
+            <div class="bg-gray-900 border border-gray-700 p-4">
+              <div class="flex justify-between items-center mb-2"><span class="text-white">Color</span><span class="text-orange-500 font-mono">${colorScore}/100</span></div>
+              <div class="h-2 bg-gray-800 rounded-full overflow-hidden mb-2"><div class="h-full bg-orange-500" style="width: ${colorScore}%"></div></div>
+              <p class="text-gray-400 text-sm">${colorFeedback}</p>
+            </div>
+            <div class="bg-gray-900 border border-gray-700 p-4">
+              <p class="text-white mb-3">Dominant Colors</p>
+              <div class="flex gap-2">${sortedColors.map(c => `<div class="w-12 h-12 rounded" style="background-color: ${c}"></div>`).join('')}</div>
+            </div>
+            <button onclick="resetAnalyzer()" class="w-full border border-gray-600 hover:border-white text-white px-8 py-4">Analyze Another Photo</button>
+          `;
+        }, 1500);
+      };
+      img.src = uploadedImageData;
+    }
+
+    // Style Quiz
+    function openStyleQuiz() {
+      document.getElementById('styleQuizModal').classList.remove('hidden');
+      quizCurrentQ = 0;
+      quizAnswers = [];
+      renderQuizQuestion();
+    }
+    function closeStyleQuiz() { document.getElementById('styleQuizModal').classList.add('hidden'); }
+
+    function renderQuizQuestion() {
+      const q = styleQuizQuestions[quizCurrentQ];
+      document.getElementById('quizContent').innerHTML = `
+        <div class="mb-8">
+          <div class="flex justify-between text-sm text-gray-400 mb-2">
+            <span>Question ${quizCurrentQ + 1} of ${styleQuizQuestions.length}</span>
+            <span>${Math.round(((quizCurrentQ + 1) / styleQuizQuestions.length) * 100)}%</span>
+          </div>
+          <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div class="h-full bg-orange-500 transition-all" style="width: ${((quizCurrentQ + 1) / styleQuizQuestions.length) * 100}%"></div>
+          </div>
+        </div>
+        <h3 class="text-xl text-white mb-6">${q.question}</h3>
+        <div class="grid gap-3">
+          ${q.options.map((opt, i) => `
+            <button onclick="handleQuizAnswer('${opt.style}')" class="p-4 text-left border border-gray-700 hover:border-orange-500 hover:bg-orange-500/5 transition-all">
+              <span class="text-white">${opt.text}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function handleQuizAnswer(style) {
+      quizAnswers.push(style);
+      if (quizCurrentQ < styleQuizQuestions.length - 1) {
+        quizCurrentQ++;
+        renderQuizQuestion();
+      } else {
+        const styleCounts = {};
+        quizAnswers.forEach(s => { styleCounts[s] = (styleCounts[s] || 0) + 1; });
+        const topStyle = Object.entries(styleCounts).sort((a, b) => b[1] - a[1])[0][0];
+        const path = learningPaths[topStyle];
+        document.getElementById('quizContent').innerHTML = `
+          <div class="text-center">
+            <div class="w-20 h-20 rounded-full bg-orange-500/20 flex items-center justify-center mx-auto mb-6">
+              <svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">Your Style: ${topStyle.charAt(0).toUpperCase() + topStyle.slice(1)}</h3>
+            <p class="text-gray-400 mb-8">${path.description}</p>
+            <div class="bg-gray-900 border border-gray-700 p-6 text-left mb-6">
+              <h4 class="text-lg font-medium text-white mb-4">Recommended Learning Path</h4>
+              <ul class="space-y-3">
+                ${path.lessons.map((lesson, i) => `
+                  <li class="flex items-center gap-3 text-gray-400">
+                    <span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-500 text-sm flex items-center justify-center">${i + 1}</span>
+                    ${lesson}
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <button onclick="openStyleQuiz()" class="border border-gray-600 hover:border-white text-white px-8 py-4">Retake Quiz</button>
+          </div>
+        `;
+      }
+    }
+
+    // Skill Assessment
+    function openSkillModal() {
+      document.getElementById('skillModal').classList.remove('hidden');
+      skillCurrentQ = 0;
+      skillScore = 0;
+      renderSkillQuestion();
+    }
+    function closeSkillModal() { document.getElementById('skillModal').classList.add('hidden'); }
+
+    function renderSkillQuestion() {
+      const q = skillQuestions[skillCurrentQ];
+      document.getElementById('skillContent').innerHTML = `
+        <div class="mb-8">
+          <div class="flex justify-between text-sm text-gray-400 mb-2">
+            <span>Question ${skillCurrentQ + 1} of ${skillQuestions.length}</span>
+            <span>Score: ${skillScore}</span>
+          </div>
+          <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div class="h-full bg-orange-500 transition-all" style="width: ${((skillCurrentQ + 1) / skillQuestions.length) * 100}%"></div>
+          </div>
+        </div>
+        <div class="mb-2"><span class="text-xs font-mono text-orange-500">LEVEL ${q.level}</span></div>
+        <h3 class="text-xl text-white mb-6">${q.question}</h3>
+        <div class="grid gap-3" id="skillOptions">
+          ${q.options.map((opt, i) => `
+            <button onclick="handleSkillAnswer(${i}, ${opt.correct})" class="p-4 text-left border border-gray-700 hover:border-orange-500 transition-all flex items-center justify-between">
+              <span class="text-white">${opt.text}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function handleSkillAnswer(index, correct) {
+      if (correct) skillScore++;
+      const btns = document.querySelectorAll('#skillOptions button');
+      btns.forEach((btn, i) => {
+        btn.disabled = true;
+        const isCorrect = skillQuestions[skillCurrentQ].options[i].correct;
+        if (isCorrect) {
+          btn.classList.add('border-green-500', 'bg-green-500/10');
+        } else if (i === index) {
+          btn.classList.add('border-red-500', 'bg-red-500/10');
+        }
+      });
+      
+      setTimeout(() => {
+        if (skillCurrentQ < skillQuestions.length - 1) {
+          skillCurrentQ++;
+          renderSkillQuestion();
+        } else {
+          const percentage = (skillScore / skillQuestions.length) * 100;
+          let level, name, desc;
+          if (percentage >= 80) { level = 3; name = 'Advanced'; desc = 'Ready for professional techniques'; }
+          else if (percentage >= 50) { level = 2; name = 'Intermediate'; desc = 'Solid foundation, ready to grow'; }
+          else { level = 1; name = 'Beginner'; desc = 'Perfect starting point'; }
+          
+          document.getElementById('skillContent').innerHTML = `
+            <div class="text-center">
+              <div class="w-20 h-20 rounded-full bg-orange-500/20 flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Assessment Complete!</h3>
+              <p class="text-4xl font-bold text-orange-500 mb-2">${skillScore}/${skillQuestions.length}</p>
+              <p class="text-gray-400 mb-8">Correct Answers</p>
+              <div class="bg-gray-900 border border-gray-700 p-6 mb-6">
+                <p class="text-sm text-gray-400 mb-2">RECOMMENDED LEVEL</p>
+                <p class="text-2xl font-bold text-orange-500 mb-2">${name}</p>
+                <p class="text-gray-400">${desc}</p>
+              </div>
+              <button onclick="openSkillModal()" class="border border-gray-600 hover:border-white text-white px-8 py-4">Retake Assessment</button>
+            </div>
+          `;
+        }
+      }, 1500);
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+</body>
+</html>
